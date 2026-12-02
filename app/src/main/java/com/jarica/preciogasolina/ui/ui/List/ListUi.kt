@@ -56,7 +56,7 @@ fun ListUi(
     }
 
     if (results.stations.isEmpty()) {
-        EmptyGasStationList(navController)
+        EmptyGasStationList(navController, error = results.error)
         return
     }
 
@@ -172,7 +172,7 @@ private fun ChipFiltro(texto: String, onClick: () -> Unit) {
 }
 
 @Composable
-fun EmptyGasStationList(navController: NavHostController) {
+fun EmptyGasStationList(navController: NavHostController, error: Boolean = false) {
     EmptyState(
         icono = {
             Icon(
@@ -182,9 +182,13 @@ fun EmptyGasStationList(navController: NavHostController) {
                 modifier = Modifier.size(40.dp)
             )
         },
-        titulo = "No hemos encontrado resultados",
-        texto = "Prueba con otro carburante u otro municipio.",
-        textoBoton = "Modificar filtros",
+        titulo = if (error) "No se han podido cargar los precios" else "No hemos encontrado resultados",
+        texto = if (error) {
+            "El servicio de precios del Ministerio no responde o no hay conexión. Inténtalo de nuevo en unos minutos."
+        } else {
+            "Prueba con otro carburante u otro municipio."
+        },
+        textoBoton = if (error) "Volver a buscar" else "Modificar filtros",
         onBoton = { navController.navigate(Destinations.SearchScreen.route) }
     )
 }

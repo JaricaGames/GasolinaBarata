@@ -15,6 +15,7 @@ import com.jarica.preciogasolina.ui.ui.model.StationUi
 import com.jarica.preciogasolina.ui.ui.model.nombreCarburanteCanonico
 import com.jarica.preciogasolina.ui.ui.model.toStationUi
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
@@ -33,7 +34,8 @@ data class SearchResultsUiState(
     val esModoCarburante: Boolean = false,
     val idMasBarata: String? = null,
     val precioMinimo: Double? = null,
-    val ahorroDeposito: Double? = null
+    val ahorroDeposito: Double? = null,
+    val error: Boolean = false        // la búsqueda falló (sin conexión o servidor caído)
 )
 
 @HiltViewModel
@@ -68,7 +70,7 @@ class ListViewModel @Inject constructor(
     }
 
     fun getGasStationsByTowns() {
-        viewModelScope.launch {
+        launchSearch {
             val respuesta = retrofitRepository.getGasStationsByTowns(ID = selectionState.townId)
             lastTownStations = respuesta
             val stations = respuesta.map { it.toStationUi() }
@@ -85,7 +87,7 @@ class ListViewModel @Inject constructor(
     }
 
     fun getGasStationsByTownsAndGasoline() {
-        viewModelScope.launch {
+        launchSearch {
             val respuesta = retrofitRepository.getGasStationsByTownsAndGasoline(
                 IDTown = selectionState.townId,
                 IDGasoline = selectionState.gasolineId
@@ -103,6 +105,24 @@ class ListViewModel @Inject constructor(
                 ahorroDeposito = ahorroDeposito(stations.mapNotNull { it.precio })
             )
             registerSearchForReview()
+        }
+    }
+
+    //SI LA API FALLA (SIN CONEXION, 503...) LA BUSQUEDA NO DEBE TUMBAR LA APP: SE PUBLICA UN
+    //ESTADO DE ERROR VACIO PARA QUE LA LISTA LO MUESTRE Y NO QUEDEN RESULTADOS DE OTRA BUSQUEDA
+    private fun launchSearch(search: suspend () -> Unit) {
+        viewModelScope.launch {
+            try {
+                search()
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                lastTownStations = emptyList()
+                _searchResults.value = SearchResultsUiState(
+                    municipio = selectionState.townName,
+                    error = true
+                )
+            }
         }
     }
 

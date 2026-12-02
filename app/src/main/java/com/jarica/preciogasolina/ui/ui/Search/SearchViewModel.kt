@@ -13,6 +13,7 @@ import com.jarica.preciogasolina.data.network.Retrofit.response.Province
 import com.jarica.preciogasolina.data.network.Retrofit.response.Towns
 import com.jarica.preciogasolina.data.network.repositories.RetrofitRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
@@ -54,6 +55,10 @@ class SearchViewModel @Inject constructor(
             try {
                 _provinceList.value = retrofitRepository.getProvincias()
                 _gasolineList.value = retrofitRepository.getGasolines()
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                //SIN RED Y SIN CACHE: LOS SELECTORES QUEDAN VACIOS, PERO LA APP NO SE CIERRA
             } finally {
                 //AUNQUE FALLE LA RED, LA APP DEBE SALIR DEL SPLASH Y NO QUEDARSE CARGANDO PARA SIEMPRE
                 _isDataCharging.value = false
@@ -136,7 +141,13 @@ class SearchViewModel @Inject constructor(
 
     private fun getTownsByProvince(idProvincia: String) {
         viewModelScope.launch {
-            _townsList.value = retrofitRepository.getTownsbyProvince(idProvincia)
+            try {
+                _townsList.value = retrofitRepository.getTownsbyProvince(idProvincia)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                _townsList.value = emptyList()
+            }
         }
     }
 
