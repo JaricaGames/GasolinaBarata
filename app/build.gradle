@@ -22,7 +22,7 @@ android {
         applicationId "com.jarica.preciogasolina"
         minSdk 27
         targetSdk 36
-        versionCode 17
+        versionCode 18
         versionName "3.0.2"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
