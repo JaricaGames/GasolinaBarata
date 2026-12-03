@@ -40,7 +40,7 @@ las búsquedas típicas.)*
 ⛽ PRECIOS OFICIALES, ACTUALIZADOS CADA DÍA
 Los precios provienen de los datos abiertos que publica el Ministerio para la Transición Ecológica y el Reto Demográfico (Gobierno de España) a través del Geoportal de Hidrocarburos, y se actualizan a diario. Puedes consultar la fuente oficial aquí:
 • https://geoportalgasolineras.es
-• https://sedeaplicaciones.minetur.gob.es/ServiciosRESTCarburantes/PreciosCarburantes/help
+• https://energia.serviciosmin.gob.es/ServiciosRESTCarburantes/PreciosCarburantes/help
 Más de 11.000 gasolineras de toda España: Repsol, Cepsa, BP, Shell, Galp, Ballenoil, Plenoil, Carrefour, Alcampo, Q8 y muchas más, incluidas las low cost.
 
 💶 AHORRA EN CADA REPOSTAJE

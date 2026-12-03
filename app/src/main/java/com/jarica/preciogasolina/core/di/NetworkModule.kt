@@ -24,7 +24,7 @@ class NetworkModule {
     @Provides
     fun provideRetrofit():Retrofit{
         return Retrofit.Builder()
-            .baseUrl("https://sedeaplicaciones.minetur.gob.es/ServiciosRESTCarburantes/PreciosCarburantes/")
+            .baseUrl("https://energia.serviciosmin.gob.es/ServiciosRESTCarburantes/PreciosCarburantes/")
             .addConverterFactory(GsonConverterFactory.create())
             .build()
     }
